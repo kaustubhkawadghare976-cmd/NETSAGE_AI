@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  netsage-ai:
+    build: .
+    container_name: netsage_ai_app
+    restart: always
+    ports:
+      - "8501:8501"
+    environment:
+      - DEFAULT_AI_PROVIDER=demo
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    volumes:
+      - ./data:/app/data
